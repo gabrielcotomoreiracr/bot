@@ -1,0 +1,44 @@
+import discord
+import random
+import string
+
+
+def gen_pass(pass_length):
+    caracteres = string.ascii_letters + string.digits + string.punctuation
+    password = ""
+    for i in range(pass_length):
+        password += random.choice(caracteres)
+    return password
+
+
+intents = discord.Intents.default()
+
+
+intents.message_content = True
+
+
+client = discord.Client(intents=intents)
+
+@client.event
+async def on_ready():
+    print(f'Hemos iniciado sesión como {client.user}')
+    print(gen_pass(10))  
+@client.event
+async def on_message(message):
+    if message.author == client.user:
+        return
+
+    if message.content.startswith('$hello'):
+        await message.channel.send("Hi!")
+
+    elif message.content.startswith('$bye'):
+        await message.channel.send("(:")
+
+    elif message.content.startswith('$pass'):
+        await message.channel.send(gen_pass(10))  
+
+    else:
+        await message.channel.send(message.content)
+
+
+client.run("¡EL TOKEN DE TU BOT DEBERÍA ESTAR AQUÍ!")
